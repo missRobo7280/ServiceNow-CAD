@@ -1,0 +1,71 @@
+/*var incidentRecord = new GlideRecord('incident');
+incidentRecord.addQuery('category','software');
+incidentRecord.query();
+
+while(incidentRecord.next()){
+	gs.info('Incidents are '+incidentRecord.number+' '+incidentRecord.priority);
+}
+*/
+
+/*
+var gr = new GlideRecord('incident');
+gr.addQuery('short_description','CONTAINS','email');
+gr.query();
+while(gr.next())
+{
+	gs.info(gr.number);
+	
+}
+gs.info('Total record '+gr.getRowCount());
+*/
+
+//Encoded Query
+/*
+var gr = new GlideRecord('incident');
+gr.addEncodedQuery('caller_id=77ad8176731313005754660c4cf6a7de^state=1^ORstate=2^ORstate=3');
+gr.query();
+while(gr.next())
+{
+	gs.info(gr.number);
+}
+gs.infor('Total Record '+gr.getRowCount());
+*/
+
+//limiting the count of the records being displayed
+/*
+var gr = new GlideRecord('incident');
+gr.addActiveQuery();
+gr.setLimit(10);
+gr.query();
+while(gr.next())
+{
+	gs.info(gr.number);
+}
+gs.info('Total record '+gr.getRowCount());
+*/
+
+//ascending and descending order
+/*var gr = new GlideRecord('incident');
+gr.addActiveQuery();
+gr.setLimit(10);
+gr.orderBy('short_description');
+//gr.orderByDesc('short_description');
+gr.query();
+while(gr.next())
+{
+	gs.info(gr.short_description);
+}
+gs.info('Total record '+gr.getRowCount());
+*/
+
+//inc with some fields empty
+var gr = new GlideRecord('incident');
+gr.addActiveQuery();
+gr.addNullQuery('description');
+//gr.addNotNullQuery('description');
+gr.query();
+while(gr.next())
+{
+	gs.info(gr.number+' '+gr.short_description);
+}
+gs.info('Total record '+gr.getRowCount());
